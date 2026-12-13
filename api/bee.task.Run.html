@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta content="width=device-width, initial-scale=1" name="viewport"/>
+		<meta content="Explains how to use Bee and its API. Bee is an open source build automation tool that focuses on conventions, type safety and performance. Project and build task definitions are written in Java, ensuring flexible extensibility for programmers." name="description"/>
+		<link href="https://cdn.jsdelivr.net" rel="preconnect"/>
+		<link href="https://fonts.googleapis.com" rel="preconnect"/>
+		<link crossorigin="null" href="https://fonts.gstatic.com" rel="preconnect"/>
+		<link as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter" rel="preload"/>
+		<link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter" media="print" onload="this.media=&apos;all&apos;" rel="stylesheet"/>
+		<link as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Material+Icons" rel="preload"/>
+		<link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Material+Icons" media="print" onload="this.media=&apos;all&apos;" rel="stylesheet"/>
+		<link as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Vollkorn" rel="preload"/>
+		<link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Vollkorn" media="print" onload="this.media=&apos;all&apos;" rel="stylesheet"/>
+		<title>Bee API</title>
+		<base href="../"/>
+		<script src="mimic.js" type="module"></script>
+		<link href="https://cdn.jsdelivr.net/npm/ress@4.0.0/dist/ress.min.css" rel="stylesheet"/>
+		<link href="main.css" rel="stylesheet"/>
+	</head>
+	<body class="f">
+		<header class="g" date="2026-12-13">
+			<h1 class="IB"><a href="index.html"><code>Bee</code></a></h1>
+			<nav class="V"><a href="api/main.html" id="API"><svg class="package">
+						<use href="main.svg#package"/>
+					</svg>
+				</a><a href="doc/changelog.html" id="Activity"><svg class="activity">
+						<use href="main.svg#activity"/>
+					</svg>
+				</a><a href="https://github.com/teletha/bee/discussions" id="Community" target="_blank"><svg class="user">
+						<use href="main.svg#user"/>
+					</svg>
+				</a><a href="https://github.com/teletha/bee" id="Repository" target="_blank"><svg class="github">
+						<use href="main.svg#github"/>
+					</svg>
+				</a></nav>
+			<div class="JB"><a aria-label="Change color scheme" id="theme"><svg class="sun">
+						<use href="main.svg#sun"/>
+					</svg><svg class="moon">
+						<use href="main.svg#moon"/>
+					</svg>
+				</a></div>
+		</header>
+		<nav class="W"></nav>
+		<article class="h" id="Article">
+			<section class="Q"><code class="m">bee.task</code>
+				<h2 class="Interface GB"><code class="w">Run</code></h2>
+				<div class="BB">
+					<ul class="E H">
+						<li><code>kiss.Extensible</code></li>
+						<li><code><a aria-label="bee.Task" href="api/bee.Task.html">Task</a><code class="parameters"><code><a aria-label="bee.task.Run.Config" href="api/bee.task.Run.Config.html">Config</a></code></code></code></li>
+					</ul>
+				</div><span class="A"><p>Runs the project&apos;s application. The entry point is resolved by <code><a aria-label="bee.task.FindMain" href="api/bee.task.FindMain.html">FindMain</a></code>, so a project
+with multiple candidate classes asks the user to select one, and an explicitly configured main
+class is used as is. The main classes and the runtime dependencies are put on the classpath, and
+the application runs in the project root with the standard input and output inherited from Bee.</p></span></section>
+			<section class="Q" id="run()">
+				<h2 class="N"><i class="DEFAULT"><i class="PUBLIC"></i></i><code class="w">run</code><code class="J">()</code><i class="q"><code>void</code></i></h2><span class="A"><p>Compiles the project and runs the main class.</p></span></section>
+		</article>
+		<aside class="j">
+			<div class="a">
+				<h5 class="k">Methods</h5>
+				<ul>
+					<li class="T"><i class="DEFAULT"><i class="PUBLIC"></i></i><code><a href="api/bee.task.Run.html#run()">run</a></code><code class="J">()</code><i class="DB"><code>void</code></i></li>
+				</ul>
+			</div>
+		</aside>
+		<footer class="i">
+			<p>Powered by <a href="https://github.com/teletha/evergarden" target="_">Evergarden</a></p>
+		</footer>
+	</body>
+	<script src="root.js"></script>
+	<script src="main.js" type="module"></script>
+</html>
