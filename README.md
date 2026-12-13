@@ -250,6 +250,21 @@ Generates project skeletons.
 | :------ | :---------------------------------- | :------: |
 | `java`  | Generate standard Java project skeleton. |    ✅    |
 
+### RUN
+Runs the application.
+
+| Command | Description          | Default |
+| :------ | :------------------- | :------: |
+| `run`   | Run the application. |    ✅    |
+
+Configuration
+
+| Option   | Description                    | Type           | Default      |
+| :------- | :----------------------------- | :------------- | :----------- |
+| `args`   | The application arguments.     | `List<String>` | `[]`         |
+| `params` | The additional JVM parameters. | `List<String>` | `[]`         |
+| `java`   | The application executing JVM. | `Directory`    | *(Bee's JDK)* |
+
 ### TEST
 Compiles and runs project tests.
 
