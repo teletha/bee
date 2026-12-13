@@ -327,9 +327,17 @@ public class Project extends bee.api.Project {
                 ### RUN
                 Runs the application.
 
-                | Command | Description          | Default |
-                | :------ | :------------------- | :------: |
-                | `run`   | Run the application. |    ✅    |
+                | Command  | Description                                     | Default |
+                | :------- | :---------------------------------------------- | :------: |
+                | `create` | Create the launcher which runs the application. |         |
+                | `run`    | Run the application.                            |    ✅    |
+
+                On Windows, `create` generates `<main-class>.lnk`, which stores the complete Java command line and starts the compiled classes with `javaw.exe` without a console window. No JAR and no argument file are created.
+                The file name is the lowercased simple main class name (for example, `yamato.lnk` for `yamato.Yamato`).
+                The application standard output is not visible because `javaw` has no console.
+                The shortcut does not compile the project, so run `bee compile` after changing the source.
+                Because the complete classpath is stored in the shortcut, the Windows command line length limit applies.
+                On the other platforms, it generates an executable `run.sh`.
 
                 Configuration
 
