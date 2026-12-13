@@ -248,6 +248,21 @@ Generates project skeletons.
 | :------ | :---------------------------------- | :------: |
 | `java`  | Generate standard Java project skeleton. |    ✅    |
 
+### RUN
+Runs the application.
+
+| Command | Description          | Default |
+| :------ | :------------------- | :------: |
+| `run`   | Run the application. |    ✅    |
+
+Configuration
+
+| Option   | Description                              | Type           | Default |
+| :------- | :--------------------------------------- | :------------- | :------ |
+| `args`   | The application arguments.               | `List&lt;String&gt;` | `[]`    |
+| `params` | The additional JVM parameters.           | `List&lt;String&gt;` | `[]`    |
+| `java`   | The application executing JVM.           | `Directory`    | *(Bee&apos;s JDK)* |
+
 ### TEST
 Compiles and runs project tests.
 
@@ -354,7 +369,7 @@ Configuration
 		<dependency>
 			<groupId>io.github.classgraph</groupId>
 			<artifactId>classgraph</artifactId>
-			<version>6.0.2</version>
+			<version>6.0.3</version>
 			<scope>provided</scope>
 			<exclusions>
 				<exclusion>
@@ -418,7 +433,7 @@ Configuration
 		<dependency>
 			<groupId>org.eclipse.jdt</groupId>
 			<artifactId>ecj</artifactId>
-			<version>3.46.100</version>
+			<version>3.47.0</version>
 			<scope>provided</scope>
 			<exclusions>
 				<exclusion>
@@ -450,7 +465,7 @@ Configuration
 		<dependency>
 			<groupId>io.github.teletha</groupId>
 			<artifactId>evergarden</artifactId>
-			<version>1.0.4</version>
+			<version>1.0.6</version>
 			<scope>provided</scope>
 			<exclusions>
 				<exclusion>
@@ -770,7 +785,7 @@ Configuration
 		<dependency>
 			<groupId>io.github.teletha</groupId>
 			<artifactId>psychopath</artifactId>
-			<version>2.3.0</version>
+			<version>2.4.1</version>
 			<scope>compile</scope>
 			<exclusions>
 				<exclusion>
