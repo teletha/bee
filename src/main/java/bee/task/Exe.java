@@ -18,6 +18,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.jar.Attributes.Name;
 import java.util.jar.Manifest;
@@ -43,7 +44,7 @@ import psychopath.Locator;
 public interface Exe extends Task<Exe.Config> {
 
     public static class Config {
-        @Comment("The location for icon of exe file.")
+        @Comment("The .ico file for the exe, relative to the project root or absolute.")
         public Path icon;
 
         @Comment("The usage of custom JRE.")
@@ -51,6 +52,18 @@ public interface Exe extends Task<Exe.Config> {
 
         @Comment("The additional packing data.")
         public final Set<Location> resources = new HashSet();
+
+        Path resolveIcon(Path projectRoot) {
+            if (icon == null) {
+                return null;
+            }
+
+            Path path = projectRoot.resolve(icon).toAbsolutePath().normalize();
+            if (!path.toString().toLowerCase(Locale.ROOT).endsWith(".ico") || !Files.isRegularFile(path)) {
+                throw new Fail("The exe icon must be an existing .ico file: " + path);
+            }
+            return path;
+        }
     }
 
     @Command("Generate windows exe file which executes the main class.")
@@ -59,6 +72,9 @@ public interface Exe extends Task<Exe.Config> {
             ui().warn("Skip the task [exe] because it is available in windows platform only.");
             return null;
         }
+
+        Config conf = config();
+        Path icon = conf.resolveIcon(project().getRoot().asJavaPath());
 
         // search main classes
         Variable<String> main = require(FindMain::main);
@@ -88,8 +104,6 @@ public interface Exe extends Task<Exe.Config> {
 
         require(Jar::source);
 
-        Config conf = config();
-
         // pack with dependency libraries
         Folder folder = Locator.folder();
 
@@ -116,13 +130,16 @@ public interface Exe extends Task<Exe.Config> {
         command.add("IGNORE_UNCAUGHT_EXCEPTION");
         command.add("-o");
         command.add(exe.absolutize().toString());
-        if (conf.icon != null && Files.isRegularFile(conf.icon) && conf.icon.toString().endsWith(".ico")) {
+        if (icon != null) {
             command.add("-i");
-            command.add(conf.icon.toString());
+            command.add(icon.toString());
         }
 
         // execute exewrap
-        Process.with().workingDirectory(exewrap.parent()).ignoreOutput().run(command);
+        int exit = Process.with().workingDirectory(exewrap.parent()).run(command);
+        if (exit != 0 || exe.isAbsent()) {
+            throw new Fail("exewrap failed to generate " + exe.name() + " (exit code: " + exit + ").");
+        }
         ui().info("Write " + exe.name() + ".");
 
         // pack
